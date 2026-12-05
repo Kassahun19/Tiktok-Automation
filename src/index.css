@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #050818;
+  --bg2: #0a0f2c;
+  --ink: #f1f3ff;
+  --mut: #aab2d8;
+  --gold: #ffcb45;
+  --gold2: #ff9a00;
+  --blue: #3b9dff;
+  --vio: #8f5bff;
+  --pink: #ff4fd0;
+  --cy: #27d7f0;
+  --grn: #2ee59d;
+  --line: rgba(255, 255, 255, 0.12);
+  --card: rgba(255, 255, 255, 0.05);
+  --eth: "Noto Sans Ethiopic", "Nyala", "Abyssinica SIL", sans-serif;
+  --lat: "Barlow", "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--lat), var(--eth);
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 84px;
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+@keyframes drift {
+  0% { transform: translate(0px, 0px) scale(1); }
+  100% { transform: translate(60px, -50px) scale(1.18); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shine {
+  0%, 55% { left: -60%; }
+  100% { left: 130%; }
+}
+
+@keyframes slide {
+  to { transform: translateX(-50%); }
+}
+
+.animate-drift {
+  animation: drift 19s ease-in-out infinite alternate;
+}
+.animate-drift-rev {
+  animation: drift 23s ease-in-out infinite alternate-reverse;
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+.animate-float-slow {
+  animation: float 7s ease-in-out infinite reverse;
+}
+.animate-spin-slow {
+  animation: spin 16s linear infinite;
+}
+.animate-slide {
+  animation: slide 26s linear infinite;
+}
+.animate-shine {
+  animation: shine 3.4s ease-in-out infinite;
+}

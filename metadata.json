@@ -1,0 +1,6 @@
+{
+  "name": "Ezana Shop - TikTok Automation in 30 Days",
+  "description": "ፊትዎን ሳያሳዩ በAI መሳሪያዎች የቲክቶክ ገጽ ይገንቡ፣ በጅምላ ቪዲዮ ያምርቱ እና የOnline ገቢ ይፍጠሩ።",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
