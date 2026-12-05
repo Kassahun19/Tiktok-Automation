@@ -9,6 +9,7 @@ import {
 export default function App() {
   const [activeTab, setActiveTab] = useState(0);
   const [checkoutModalOpen, setCheckoutModalOpen] = useState(false);
+  const [coverModalOpen, setCoverModalOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [selectedDay, setSelectedDay] = useState<number | null>(1);
   const [paymentMethod, setPaymentMethod] = useState<'telebirr' | 'cbe' | 'chapa'>('telebirr');
@@ -63,7 +64,7 @@ export default function App() {
   };
 
   const handleBuyClick = () => {
-    setCheckoutModalOpen(true);
+    window.open('https://ye-buna.com/kassahunmulatu?ref=product_detail&product=6b133d7b33df5_kassahunmulatu', '_blank');
   };
 
   const copyToClipboard = (text: string) => {
@@ -132,35 +133,31 @@ export default function App() {
             </div>
           </div>
 
-          {/* Book Mockup & Floating Badges */}
-          <div className="bookwrap relative aspect-[3/4] w-full max-w-[360px] mx-auto my-4">
-            <div className="absolute inset-6 bg-gradient-to-r from-[#3b9dff] via-[#8f5bff] to-[#ff4fd0] filter blur-[46px] opacity-55 rounded-full animate-spin-slow pointer-events-none"></div>
+          {/* 3D Interactive eBook Cover Showcase */}
+          <div className="bookwrap relative aspect-[3/4] w-full max-w-[380px] mx-auto my-4 group cursor-pointer" onClick={() => setCoverModalOpen(true)}>
+            <div className="absolute inset-6 bg-gradient-to-r from-[#3b9dff] via-[#8f5bff] to-[#ff4fd0] filter blur-[55px] opacity-75 rounded-full animate-spin-slow pointer-events-none"></div>
             
-            <div className="relative w-full h-full rounded-[20px] bg-gradient-to-br from-[#121c4e] to-[#080c28] border border-[#ffffff28] shadow-[0_24px_60px_#0000008c] flex flex-col items-center justify-center p-6 text-center overflow-hidden group">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,#3b9dff22,transparent_60%)]"></div>
-              
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#ffcb45] to-[#ff9a00] flex items-center justify-center text-[#1a1200] shadow-[0_10px_25px_#ffcb4566] mb-4 animate-float">
-                <Video className="w-8 h-8" />
-              </div>
-
-              <span className="text-[12px] font-extrabold text-[#ffcb45] tracking-[0.2em] uppercase mb-2">EZANA SHOP EXCLUSIVE</span>
-              <h3 className="text-[22px] md:text-[26px] font-black text-white leading-snug mb-3">
-                ቲክቶክ አውቶሜሽን በ30 ቀናት ውስጥ
-              </h3>
-              <p className="text-[14px] text-[#cdd4f5] mb-6">የፊት ገጽታ ሳይታይ በAI ቪዲዮዎችን በማምረት ዶላር ማግኘት</p>
-              
-              <div className="inline-flex items-center gap-2 bg-[#ffffff14] border border-[#ffffff22] rounded-full px-4 py-2 text-[13px] font-bold text-[#2ee59d]">
-                <CheckCircle2 className="w-4 h-4" /> 32+ AI መሳሪያዎች እና 255+ Prompts
+            <div className="relative w-full h-full rounded-[24px] overflow-hidden border-2 border-[#ffcb4588] shadow-[0_30px_70px_#000000cc] transition-transform duration-500 group-hover:scale-105 group-hover:rotate-1 animate-float">
+              <img 
+                src="/assets/aistudio/Gemini_Generated_Image_ve1tb5ve1tb5ve1t_3fa062e3.jpeg" 
+                alt="ቲክቶክ አውቶሜሽን በ30 ቀናት ውስጥ - eBook Cover" 
+                className="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050818e6] via-transparent to-transparent opacity-85 flex flex-col justify-end p-5">
+                <span className="text-[12px] font-extrabold text-[#ffcb45] tracking-[0.2em] uppercase mb-1">✨ 3D HANGING EBOOK PREVIEW</span>
+                <p className="text-[14px] font-bold text-white flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-[#ffcb45]" /> በግልጽ ለማየት እዚህ ይጫኑ (Click to Zoom)
+                </p>
               </div>
             </div>
 
             {/* Floating Tags */}
-            <div className="tag t1 absolute bottom-[8%] left-[-15px] md:left-[-30px] bg-[#0c1234db] backdrop-blur-md border border-[#a0b4ff73] rounded-2xl p-3 shadow-xl animate-float">
+            <div className="tag t1 absolute bottom-[8%] left-[-20px] md:left-[-35px] bg-[#0c1234ea] backdrop-blur-md border border-[#a0b4ff73] rounded-2xl p-3.5 shadow-2xl animate-float">
               <span className="text-[12px] text-[#aab2d8] font-bold">የተሳካለት እቅድ</span>
               <b className="text-[20px] font-black text-white">30 ቀናት</b>
             </div>
 
-            <div className="tag t2 absolute top-0 right-[-15px] md:right-[-30px] bg-[#0c1234db] backdrop-blur-md border border-[#a0b4ff73] rounded-2xl p-3 shadow-xl animate-float-slow">
+            <div className="tag t2 absolute top-0 right-[-20px] md:right-[-35px] bg-[#0c1234ea] backdrop-blur-md border border-[#a0b4ff73] rounded-2xl p-3.5 shadow-2xl animate-float-slow">
               <span className="text-[12px] text-[#aab2d8] font-bold">ምንም ካሜራ የለም</span>
               <b className="text-[20px] font-black text-[#ffcb45]">100% Faceless</b>
             </div>
@@ -648,6 +645,39 @@ export default function App() {
             <p className="text-center text-[12px] text-[#8f98c2] mt-4">
               ጥያቄ ካለዎት በ Telegram ያነጋግሩን: @EzanaShopSupport
             </p>
+          </div>
+        </div>
+      )}
+
+      {/* Cover Zoom Lightbox Modal */}
+      {coverModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-fadeIn" onClick={() => setCoverModalOpen(false)}>
+          <div className="relative max-w-xl w-full p-3 bg-[#090e2b] rounded-3xl border border-[#ffcb4588] shadow-2xl overflow-hidden" onClick={e => e.stopPropagation()}>
+            <button 
+              onClick={() => setCoverModalOpen(false)}
+              className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center text-white hover:bg-black cursor-pointer transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <div className="text-center p-4 pb-2">
+              <span className="text-[12px] font-extrabold text-[#ffcb45] tracking-[0.2em] uppercase">✨ 3D HANGING EBOOK PREVIEW</span>
+              <h3 className="text-[22px] font-black text-white mt-1">ቲክቶክ አውቶሜሽን በ30 ቀናት ውስጥ</h3>
+            </div>
+            <div className="rounded-2xl overflow-hidden max-h-[70vh] flex items-center justify-center bg-black p-2">
+              <img 
+                src="/assets/aistudio/Gemini_Generated_Image_ve1tb5ve1tb5ve1t_3fa062e3.jpeg" 
+                alt="Zoomed eBook Cover" 
+                className="max-h-[65vh] w-auto object-contain rounded-xl shadow-2xl"
+              />
+            </div>
+            <div className="p-4 text-center">
+              <button 
+                onClick={() => { setCoverModalOpen(false); handleBuyClick(); }}
+                className="btn w-full min-h-[52px] font-black text-[18px] text-[#1a1200] bg-gradient-to-b from-[#ffe88f] via-[#ffcb45] to-[#ff9a00] rounded-full shadow-[0_10px_25px_#ff9a0066] cursor-pointer"
+              >
+                መጽሐፉን አሁን ይግዙ (499 ብር)
+              </button>
+            </div>
           </div>
         </div>
       )}
